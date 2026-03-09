@@ -1,0 +1,64 @@
+﻿<Page x:Class="CodeHereReset.Pages.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:CodeHereReset.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ReportsPage"
+      Loaded="Window_Loaded">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Filters -->
+            <RowDefinition Height="*"/>
+            <!-- Results -->
+            <RowDefinition Height="Auto"/>
+            <!-- Buttons -->
+        </Grid.RowDefinitions>
+
+        <!-- Filters -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Filter by:" VerticalAlignment="Center"/>
+            <RadioButton x:Name="rbFilterPatient" Content="Patient" Margin="5,0" Checked="FilterTypeChanged"/>
+            <RadioButton x:Name="rbFilterDoctor" Content="Doctor" Margin="5,0" Checked="FilterTypeChanged"/>
+            <RadioButton x:Name="rbFilterDate" Content="Date" Margin="5,0" Checked="FilterTypeChanged"/>
+
+            <ComboBox x:Name="cmbPatients" Width="150" Margin="10,0">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding FullName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox x:Name="cmbDoctors" Width="150" Margin="10,0">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding FullName}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+            </ComboBox>
+            <DatePicker x:Name="dpStartDate" Width="120" Margin="10,0"/>
+            <DatePicker x:Name="dpEndDate" Width="120" Margin="10,0"/>
+        </StackPanel>
+
+        <!-- Results -->
+        <DataGrid x:Name="dgReports" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Binding="{Binding VisitDate, StringFormat=d}" Width="*"/>
+                <DataGridTextColumn Header="Patient" Binding="{Binding PatientName}" Width="*"/>
+                <DataGridTextColumn Header="Doctor" Binding="{Binding DoctorName}" Width="*"/>
+                <DataGridTextColumn Header="Diagnosis" Binding="{Binding Diagnosis}" Width="*"/>
+                <DataGridTextColumn Header="Prescription" Binding="{Binding Prescription}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Generate Report" Click="GenerateReport_Click" Margin="0,0,5,0"/>
+            <Button Content="Print Report" Click="PrintReport_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

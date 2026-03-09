@@ -1,0 +1,26 @@
+﻿<Page x:Class="CodeHereReset.Pages.ButtonPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:CodeHereReset"
+      mc:Ignorable="d" 
+      d:DesignHeight="450"
+      Title="Page1" Width="179">
+
+    <Grid>
+        <StackPanel Grid.Column="0" Background="#1F2937" Margin="0,0,-158,0">
+            <TextBlock Text="Clinic System" Foreground="White"
+               FontSize="22" FontWeight="Bold"
+               Margin="20 20 20 30"/>
+
+            <Button x:Name="Dashboard" Content="Dashboard" Click="Dashboard_Click" Style="{x:Null}" Background="Transparent" Foreground="White" BorderBrush="Transparent" Padding="20 10" HorizontalContentAlignment="Left" FontSize="15" Cursor="Hand"/>
+            <Button x:Name="Patients" Content="Patients" Click="Patients_Click" Background="Transparent" Foreground="White" BorderBrush="Transparent" Padding="20 10" HorizontalContentAlignment="Left" FontSize="15" Cursor="Hand"/>
+            <Button x:Name="Appointments" Content="Appointments" Click="Appointments_Click" Background="Transparent" Foreground="White" BorderBrush="Transparent" Padding="20 10" HorizontalContentAlignment="Left" FontSize="15" Cursor="Hand"/>
+            <Button x:Name="Visits" Content="Visits" Click="Visits_Click" Background="Transparent" Foreground="White" BorderBrush="Transparent" Padding="20 10" HorizontalContentAlignment="Left" FontSize="15" Cursor="Hand"/>
+            <Button x:Name="Reports" Content="Reports" Click="Reports_Click" Background="Transparent" Foreground="White" BorderBrush="Transparent" Padding="20 10" HorizontalContentAlignment="Left" FontSize="15" Cursor="Hand"/>
+            <Button x:Name="AdminS" Content="Admin Settings" Click="AdminS_Click" Background="Transparent" Foreground="White" BorderBrush="Transparent" Padding="20 10" HorizontalContentAlignment="Left" FontSize="15" Cursor="Hand"/>
+            <Button x:Name="Logout" Content="Logout" Click="Logout_Click" Background="Transparent" Foreground="White" BorderBrush="Transparent" Padding="20 10" HorizontalContentAlignment="Left" FontSize="15" Cursor="Hand" Margin="0 40 0 0"/>
+        </StackPanel>
+    </Grid>
+</Page>
